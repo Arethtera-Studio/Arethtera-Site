@@ -96,8 +96,8 @@ button { font: inherit; }
 .news-dots .selected { background: #e6bb63; }
 .online-label { color: #3fe27c; white-space: nowrap; font-size: 15px; }
 .online-label span { margin-right: 5px; }
-.world-metrics { display: flex; flex-direction: column; gap: 14px; padding: 3px 0 16px; }
-.world-metrics div { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; }
+.world-metrics { display: flex; gap: 14px; padding: 3px 0 16px; }
+.world-metrics div { display: grid; grid-template-columns: 2,2fr auto; align-items: center; gap: 8px; }
 .world-metrics div > span { color: #d8bb83; font-size: 18px; }
 .world-metrics label { font-size: 15px; }
 .world-metrics strong { font-size: 15px; font-weight: 600; white-space: nowrap; }
@@ -108,7 +108,21 @@ button { font: inherit; }
 .event-icon { color: #eac27c; font-size: 30px; }
 .event-content strong { font: 600 15px "Cinzel",serif; }
 .event-content p { margin: 4px 0 0; font-size: 14px; line-height: 1.12; }
-.feature-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; padding: 16px 23px 0; }
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+        "explore faction news news"
+        "housing craft news news";
+    gap: 12px;
+    padding: 16px 23px 0;
+}
+.feature-1 { grid-area: explore;}
+.feature-2 { grid-area: faction;}
+.feature-3 { grid-area: housing;}
+.feature-4 { grid-area: craft;}
+.feature-5 { grid-area: news;}
 .feature-card { min-height: 145px; position: relative; overflow: hidden; border: 1px solid rgba(187,164,126,.45); border-radius: 10px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 12px 8px 15px; background-position: center; background-size: cover; transition: transform .2s,border-color .2s; }
 .feature-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,rgba(5,8,10,.94),rgba(5,8,10,.15)); }
 .feature-card > * { position: relative; }
