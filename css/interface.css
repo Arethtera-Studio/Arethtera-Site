@@ -60,3 +60,19 @@ nav{display:flex;flex-direction:column;gap:3px}.navbtn{display:flex;align-items:
 .toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:9;background:#202833ed;color:#f1dfbd;border:1px solid var(--gold);padding:10px 16px;border-radius:5px;font:12px Arial;display:none}.toast.show{display:block}
 [hidden]{display:none!important}
 @media(max-width:700px){header{padding:9px}.brand{font-size:17px}.brand small{display:none}.stat{padding:2px 6px}.label{font-size:8px}.value{font-size:11px}.sidebar{width:55px;flex-basis:55px;padding:7px 4px}.sidebar .navlabel,.sidebar .navtitle{display:none}.sidebar .navbtn{justify-content:center;padding:10px 3px}.panel{width:96%;height:88%;padding:13px;border-width:5px}.grid{grid-template-columns:1fr}.hint{display:none}.map{padding:9px}.map-content{grid-template-columns:1fr;grid-template-rows:minmax(220px,1fr) auto}.region-info{max-height:155px;padding:12px}.region-info h2{font-size:19px}.world-map-stage{width:100%;max-height:none}.map-hotspot{font-size:10px;padding:5px 7px}.world-legend{font-size:9px;gap:8px}}
+
+/* World map: fit the complete continent inside the available viewport */
+.map{position:absolute;inset:0;padding:8px;background:#081827;gap:0;overflow:hidden}
+.maphead{position:absolute;top:10px;right:12px;z-index:20;border:0;padding:0}
+.map-actions{display:flex;gap:8px}
+.map-content{display:flex;flex:1;min-width:0;min-height:0;align-items:center;justify-content:center}
+.mapcanvas{display:flex;flex:1;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;background:transparent;border:0;overflow:hidden;padding:0}
+.world-map-stage{position:relative;width:min(100%,calc((100dvh - 20px)*1.967));height:auto;max-height:calc(100dvh - 20px);aspect-ratio:1759/894;margin:auto;flex:0 1 auto}
+.world-map-image{display:block;width:100%;height:100%;object-fit:contain}
+.map-hotspot{position:absolute;transform:translate(-50%,-50%);width:11%;height:10%;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:transparent;box-shadow:none;cursor:pointer}
+.map-hotspot:hover,.map-hotspot:focus-visible,.map-hotspot.active{background:#f5d58a20;border:2px solid #ffe3a0;outline:2px solid #172331;outline-offset:1px;box-shadow:0 0 18px #f6d98b99}
+.map-hotspot.kargrim{left:81%;top:26%}.map-hotspot.thalorien{left:48%;top:36%}.map-hotspot.valewood{left:30%;top:49%}.map-hotspot.elenwynn{left:59%;top:65%}
+.region-info{position:absolute;left:18px;top:18px;z-index:15;width:min(310px,calc(100% - 36px));max-height:calc(100% - 36px);background:#172635f2;border:1px solid #b99b64;box-shadow:0 10px 30px #0009;padding:16px;overflow:auto;color:#ead7ad}
+.region-info h2{font-size:22px;margin:6px 0}.region-info p{font:13px/1.5 Arial;color:#d0d5d9}
+.region-select,.region-city-map{display:block;width:100%;margin-top:9px;padding:10px;background:#9b7943;color:#fff1d2;border:1px solid #d9bd83;border-radius:4px}
+@media(max-width:700px){.map{padding:5px}.maphead{top:7px;right:7px}.world-map-stage{width:min(100%,calc((100dvh - 12px)*1.967));max-height:calc(100dvh - 12px)}.map-hotspot{width:13%;height:12%}.region-info{left:8px;top:8px;width:min(280px,calc(100% - 16px))}}
