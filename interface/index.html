@@ -134,45 +134,35 @@
             <div class="map" id="map" hidden>
                 <div class="maphead">
                     <div>
-                        <div class="maptitle">✥ World Map</div>
-                        <div class="psub">Known roads and major settlements · Select a destination to inspect</div>
+                        <div class="maptitle">✥ Arethtera — World Map</div>
+                        <div class="psub" id="mapSubtitle">Select a region to inspect its lands and settlements.</div>
                     </div>
-                    <button class="close" id="closeMap">✕ Return to World</button>
+                    <div class="map-actions">
+                        <button class="close map-back" id="mapBack" type="button" hidden>← Continent Map</button>
+                        <button class="close" id="closeMap" type="button">✕ Return to World</button>
+                    </div>
                 </div>
-                <div class="mapcanvas">
-                    <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
-                        <defs>
-                            <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-                                <circle cx="2" cy="2" r="1" fill="#806b48" opacity=".35"/>
-                            </pattern>
-                        </defs>
-                        <rect width="1000" height="600" fill="url(#dots)"/>
-                        <path d="M0 450 Q180 370 260 430 T500 400 T760 430 T1000 350" fill="none" stroke="#78939a" stroke-width="34" opacity=".55"/>
-                        <path d="M70 100 Q230 170 360 290 T600 350 T900 180" fill="none" stroke="#9a8054" stroke-width="7" stroke-dasharray="14 8"/>
-                        <path d="M180 520 Q300 420 360 290 T700 100" fill="none" stroke="#9a8054" stroke-width="6" stroke-dasharray="12 8"/>
-                        <path d="M80 80L220 35 350 80 310 190 160 210Z" fill="#6d7e60" opacity=".55"/>
-                        <path d="M710 350L850 310 970 400 900 550 750 520Z" fill="#6d7e60" opacity=".45"/>
-                        <g fill="#8b7651" opacity=".65">
-                            <path d="M90 260l40-75 30 75z"/>
-                            <path d="M140 280l45-85 35 85z"/>
-                            <path d="M790 160l45-85 35 85z"/>
-                        </g>
-                        <g fill="#665238" font-family="Georgia" font-size="20" font-style="italic">
-                            <text x="360" y="90">Northern Woodlands</text>
-                            <text x="650" y="560">Southern Reach</text>
-                            <text x="60" y="350">Western Hills</text>
-                        </g>
-                    </svg>
-                    <button class="place" style="left:42%;top:39%" data-place="Town Market">✦ Town Market</button>
-                    <button class="place" style="left:13%;top:68%" data-place="Westfield Village">◆ Westfield Village</button>
-                    <button class="place" style="left:72%;top:24%" data-place="Northwatch">◆ Northwatch</button>
-                    <button class="place" style="left:68%;top:73%" data-place="Southern Farmlands">◇ Southern Farmlands</button>
+                <div class="map-content" id="mapContent">
+                    <div class="mapcanvas" id="continentMap">
+                        <div class="world-map-stage">
+                            <img class="world-map-image" src="../images/world-map.png" alt="Illustrated map of the continent of Arethtera">
+                            <button class="map-hotspot kargrim" type="button" data-region="Kargrim" aria-label="Open Kargrim — The Mountain Holds"><span>Kargrim</span></button>
+                            <button class="map-hotspot thalorien" type="button" data-region="Thalorien" aria-label="Open Thalorien — The Royal Capital"><span>Thalorien</span></button>
+                            <button class="map-hotspot valewood" type="button" data-region="Valewood" aria-label="Open Valewood — Fertile Lands and Village Life"><span>Valewood</span></button>
+                            <button class="map-hotspot elenwynn" type="button" data-region="Elenwynn" aria-label="Open Elenwynn — The Woodland Realms"><span>Elenwynn</span></button>
+                        </div>
+                    </div>
+                    <aside class="region-info" id="regionInfo" aria-live="polite">
+                        <div class="region-info-kicker">CONTINENT OF ARETHTERA</div>
+                        <h2>Explore the known world</h2>
+                        <p>Select one of the four marked regions on the map to view its description and available map details.</p>
+                        <p class="region-note">Unexplored territory remains concealed by the fog of war.</p>
+                    </aside>
                 </div>
-                <div class="legend">
-                    <span>✦ Current location</span>
-                    <span>◆ Known settlement</span>
-                    <span>◇ Region of interest</span>
-                    <span>Minor locations are discovered through exploration.</span>
+                <div class="legend world-legend">
+                    <span>✦ Select a region to inspect</span>
+                    <span>Thalorien includes a detailed city map</span>
+                    <span>Other regional maps can be added as they are created</span>
                 </div>
             </div>
         </div>
