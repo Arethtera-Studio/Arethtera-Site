@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (launchButton && modal && gameFrame) {
     launchButton.addEventListener("click", () => {
       if (gameFrame.getAttribute("src") === "about:blank") {
-        gameFrame.src = GAME_INTERFACE;
+        gameFrame.src = GAME_INTERFACE + "?v=" + Date.now();
       }
 
       modal.hidden = false;
