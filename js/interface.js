@@ -15,7 +15,6 @@ function setLocation(place){$("locationHeader").textContent=place;$("sceneLocati
 function showRegion(name){
  const region=regions[name]; if(!region)return;
  $("regionInfo").hidden=false;
- $("mapSubtitle").textContent=name+" — "+region.subtitle;
  $("regionInfo").innerHTML=`<div class="region-info-kicker">REGION OF ARETHTERA</div><h2>${name}</h2><div class="region-subtitle">${region.subtitle}</div><p>${region.detail}</p><div class="region-type">${region.town}</div><button class="region-select" type="button" data-select-region="${name}">Select ${name}</button>${name==="Thalorien"?'<button class="region-city-map" type="button" id="openThalorienMap">View Thalorien City Map</button>':''}`;
  document.querySelectorAll(".map-hotspot").forEach(b=>b.classList.toggle("active",b.dataset.region===name));
  const cityButton=$("openThalorienMap"); if(cityButton)cityButton.addEventListener("click",showThalorienMap);
@@ -24,13 +23,11 @@ function showThalorienMap(){
  $("continentMap").hidden=true;
  $("regionInfo").hidden=true;
  $("mapBack").hidden=false;
- $("mapSubtitle").textContent="Thalorien — The Royal Capital";
  $("mapContent").innerHTML=`<div class="city-map-view"><img src="../images/thalorien-map.png" alt="Detailed illustrated city map of Thalorien, the Royal Capital"><p>Thalorien · The Royal Capital</p></div>`;
 }
 function returnToContinentMap(){
  $("mapContent").innerHTML=`<div class="mapcanvas" id="continentMap"><div class="world-map-stage"><img class="world-map-image" src="../images/world-map.png" alt="Illustrated map of the continent of Arethtera"><button class="map-hotspot kargrim" type="button" data-region="Kargrim" aria-label="Open Kargrim — The Mountain Holds"><span>Kargrim</span></button><button class="map-hotspot thalorien" type="button" data-region="Thalorien" aria-label="Open Thalorien — The Royal Capital"><span>Thalorien</span></button><button class="map-hotspot valewood" type="button" data-region="Valewood" aria-label="Open Valewood — Fertile Lands and Village Life"><span>Valewood</span></button><button class="map-hotspot elenwynn" type="button" data-region="Elenwynn" aria-label="Open Elenwynn — The Woodland Realms"><span>Elenwynn</span></button></div></div><aside class="region-info" id="regionInfo" aria-live="polite" hidden><div class="region-info-kicker">CONTINENT OF ARETHTERA</div><h2>Explore the known world</h2><p>Select one of the four marked regions on the map to view its description and available map details.</p><p class="region-note">Unexplored territory remains concealed by the fog of war.</p></aside>`;
  $("mapBack").hidden=true;
- $("mapSubtitle").textContent="Select a region to inspect its lands and settlements.";
 }
 const content={
 "Character Sheet":`<div class="grid"><div class="card"><h3>Personal Details</h3><p><b>Name:</b> Alden<br><b>Age:</b> 24<br><b>Status:</b> Citizen<br><b>Birthplace:</b> Not recorded</p></div><div class="card"><h3>Physical Condition</h3><p><b>Health:</b> 100 / 100<br><b>Stamina:</b> 85 / 100<br><b>Hunger:</b> 20 / 100</p></div><div class="card"><h3>Character Background</h3><p>History, family origins, personality, and personal characteristics.</p></div><div class="card"><h3>Social Standing</h3><p>Reputation, status, community recognition, and personal milestones.</p></div></div>`,
